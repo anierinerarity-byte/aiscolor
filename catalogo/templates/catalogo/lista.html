@@ -1,0 +1,37 @@
+{% extends 'catalogo/base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>Elige tu diseño.<br>Nosotros lo sublimamos.</h1>
+    <p>Mira el catálogo, toca el + en los que te gusten y envíanos tu selección.</p>
+    <form class="search" method="get" action="{% url 'lista' %}">
+      {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+      <input type="search" name="q" value="{{ q }}" placeholder="Buscar diseño…" aria-label="Buscar diseño">
+      <button type="submit">Buscar</button>
+    </form>
+  </div>
+</section>
+<div class="wrap">
+  {% if categorias %}
+  <nav class="chips" aria-label="Categorías">
+    <a href="{% url 'lista' %}{% if q %}?q={{ q|urlencode }}{% endif %}" class="{% if not cat %}on{% endif %}">Todos</a>
+    {% for c in categorias %}<a href="?cat={{ c.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}" class="{% if cat == c.slug %}on{% endif %}">{{ c.nombre }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% if pagina.object_list %}
+  <div class="grid">{% for d in pagina %}{% include 'catalogo/_card.html' %}{% endfor %}</div>
+  {% if pagina.paginator.num_pages > 1 %}
+  <nav class="pager">
+    {% if pagina.has_previous %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
+    <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    {% if pagina.has_next %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ pagina.next_page_number }}">Siguiente</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="empty">
+    <h2>No hay diseños para mostrar</h2>
+    <p>{% if q or cat %}Prueba con otra búsqueda o <a href="{% url 'lista' %}">mira todo el catálogo</a>.{% elif user.is_staff %}Sube los primeros desde <a href="{% url 'subida_multiple' %}">Subida múltiple</a>.{% else %}Vuelve pronto, estamos preparando nuevos diseños.{% endif %}</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

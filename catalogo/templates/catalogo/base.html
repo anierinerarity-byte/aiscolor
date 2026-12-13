@@ -1,0 +1,34 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F172A">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>{% block title %}Catálogo{% endblock %} · {{ NEGOCIO }}</title>
+<link rel="icon" href="{% static 'catalogo/img/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'catalogo/css/catalogo.css' %}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{% url 'lista' %}" aria-label="{{ NEGOCIO }} · inicio">
+      {% include 'catalogo/_logo.html' %}<span class="brand-sub">Color</span>
+    </a>
+    <nav class="nav">
+      <a href="{% url 'lista' %}">Catálogo</a>
+      <a href="{% url 'seleccion' %}" class="nav-sel">Mi selección <span class="badge" id="badge" {% if not seleccion_total %}hidden{% endif %}>{{ seleccion_total }}</span></a>
+      {% if user.is_staff %}<a href="{% url 'subida_multiple' %}" class="nav-admin">Subir</a><a href="{% url 'admin:index' %}" class="nav-admin">Panel</a>{% endif %}
+    </nav>
+  </div>
+</header>
+<main>
+{% if messages %}<div class="wrap">{% for m in messages %}<p class="msg msg-{{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="foot"><div class="wrap">{{ NEGOCIO }} · Especialistas en sublimación</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{% static 'catalogo/js/catalogo.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

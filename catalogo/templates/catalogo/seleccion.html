@@ -1,0 +1,21 @@
+{% extends 'catalogo/base.html' %}
+{% block title %}Mi selección{% endblock %}
+{% block content %}
+<div class="wrap">
+  <h1 class="page-title">Mi selección</h1>
+  {% if disenos %}
+  <div class="grid sel-grid">{% for d in disenos %}<div class="sel-item">{% include 'catalogo/_card.html' %}</div>{% endfor %}</div>
+  <section class="send">
+    <h2>Envía tu lista</h2>
+    <textarea id="lista-texto" readonly rows="{{ disenos|length|add:2 }}">{{ texto }}</textarea>
+    <div class="actions">
+      {% if wa %}<a class="btn big" href="{{ wa }}" target="_blank" rel="noopener">Enviar por WhatsApp</a>{% endif %}
+      <button type="button" class="btn {% if wa %}ghost{% else %}big{% endif %}" id="copiar">Copiar lista</button>
+      <form method="post" action="{% url 'vaciar' %}">{% csrf_token %}<button class="btn ghost" type="submit">Vaciar selección</button></form>
+    </div>
+  </section>
+  {% else %}
+  <div class="empty" id="vacio"><h2>Aún no has elegido diseños</h2><p>Toca el + en cualquier diseño para guardarlo aquí. <a href="{% url 'lista' %}">Ir al catálogo</a></p></div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+TIPOGRAFÍA DE MARCA: Akzidenz-Grotesk BQ (fuente comercial, no incluida).
+
+Si tienes la licencia, convierte tus archivos a .woff2 y guárdalos aquí con estos nombres:
+  AkzidenzGrotesk-Regular.woff2         (texto de cuerpo)
+  AkzidenzGrotesk-Medium.woff2          (negritas del cuerpo)
+  AkzidenzGrotesk-BoldCondensed.woff2   (títulos / subtítulos)
+
+Si la fuente está instalada en el equipo donde se abre el catálogo, se usa sola.
+Sin ella, se muestran Helvetica Neue / Arial / Arial Narrow (muy parecidas).
+Importante: para que los celulares también la vean, usa los .woff2 en esta carpeta.

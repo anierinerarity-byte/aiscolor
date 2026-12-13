@@ -1,0 +1,26 @@
+{% extends 'catalogo/base.html' %}
+{% block title %}{{ d.titulo }}{% endblock %}
+{% block content %}
+<div class="wrap detail">
+  <a class="back" href="{% url 'lista' %}">‹ Volver al catálogo</a>
+  <div class="detail-grid">
+    <a class="detail-img" href="{{ d.imagen.url }}" target="_blank" rel="noopener" title="Ver en tamaño completo">
+      <img src="{{ d.imagen.url }}" alt="{{ d.titulo }}">
+    </a>
+    <div class="detail-info">
+      <span class="card-code">{{ d.codigo }}{% if d.categoria %} · {{ d.categoria.nombre }}{% endif %}</span>
+      <h1>{{ d.titulo }}</h1>
+      {% if d.descripcion %}<div class="desc">{{ d.descripcion|linebreaks }}</div>{% endif %}
+      <button type="button" class="btn big {% if d.pk in seleccion_ids %}is-selected{% endif %}" data-toggle-sel="{% url 'alternar' d.pk %}" data-text-on="Quitar de mi selección" data-text-off="Seleccionar este diseño" aria-pressed="{% if d.pk in seleccion_ids %}true{% else %}false{% endif %}">
+        <span class="sel-text">{% if d.pk in seleccion_ids %}Quitar de mi selección{% else %}Seleccionar este diseño{% endif %}</span>
+      </button>
+      <a class="btn ghost" href="{% url 'seleccion' %}">Ver mi selección</a>
+      {% if user.is_staff %}<a class="btn ghost" href="{% url 'admin:catalogo_diseno_change' d.pk %}">Editar en el panel</a>{% endif %}
+    </div>
+  </div>
+  {% if relacionados %}
+  <h2 class="sec">Más de {{ d.categoria.nombre }}</h2>
+  <div class="grid">{% for d in relacionados %}{% include 'catalogo/_card.html' %}{% endfor %}</div>
+  {% endif %}
+</div>
+{% endblock %}
